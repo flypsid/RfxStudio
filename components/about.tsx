@@ -1,12 +1,23 @@
+"use client";
+
+import * as React from "react";
 import {
+  Blocks,
   Bot,
-  ShieldCheck,
-  Layers,
-  Users,
-  TrendingUp,
   FileCheck,
+  FileText,
+  Globe,
+  Layers,
   LucideIcon,
+  MessageSquare,
+  MonitorCheck,
+  ShieldCheck,
+  Smartphone,
+  TrendingUp,
+  Users,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { AnimatedBeam } from "@/components/animated-beam";
 import { useTranslations } from "@/src/lib/i18n";
 
 type FeatureKey =
@@ -16,6 +27,26 @@ type FeatureKey =
   | "support"
   | "scalability"
   | "compliance";
+
+type ClientRequestKey =
+  | "brief"
+  | "specs"
+  | "web"
+  | "mobile"
+  | "ai"
+  | "infra";
+
+interface ClientRequestItem {
+  key: ClientRequestKey;
+  icon: LucideIcon;
+}
+
+interface FlowNodeProps {
+  className?: string;
+  children: React.ReactNode;
+  label: string;
+  ref: React.Ref<HTMLDivElement>;
+}
 
 const featureIcons: Record<FeatureKey, LucideIcon> = {
   innovation: Bot,
@@ -35,105 +66,180 @@ const featureKeys: FeatureKey[] = [
   "compliance",
 ];
 
+const clientRequests: ReadonlyArray<ClientRequestItem> = [
+  { key: "brief", icon: MessageSquare },
+  { key: "specs", icon: FileText },
+  { key: "web", icon: Globe },
+  { key: "mobile", icon: Smartphone },
+  { key: "ai", icon: Bot },
+  { key: "infra", icon: Blocks },
+];
+
+const BEAM_CURVES: ReadonlyArray<number> = [70, 40, 12, -12, -40, -70];
+
+function FlowNode({ className, children, label, ref }: FlowNodeProps) {
+  return (
+    <div
+      ref={ref}
+      title={label}
+      className={cn(
+        "relative z-10 flex size-11 items-center justify-center rounded-full border border-emerald-200/80 bg-white text-slate-700 shadow-[0_2px_8px_-2px_rgb(15_23_42/0.08),0_4px_14px_-4px_rgb(16_185_129/0.18)] transition-colors hover:border-emerald-400 hover:text-emerald-700 [&_svg]:size-4.5",
+        className
+      )}
+    >
+      {children}
+      <span className="sr-only">{label}</span>
+    </div>
+  );
+}
+
+function ClientToRfxBeam() {
+  const t = useTranslations("About.beam");
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const rfxRef = React.useRef<HTMLDivElement>(null);
+  const appRef = React.useRef<HTMLDivElement>(null);
+  const r0 = React.useRef<HTMLDivElement>(null);
+  const r1 = React.useRef<HTMLDivElement>(null);
+  const r2 = React.useRef<HTMLDivElement>(null);
+  const r3 = React.useRef<HTMLDivElement>(null);
+  const r4 = React.useRef<HTMLDivElement>(null);
+  const r5 = React.useRef<HTMLDivElement>(null);
+  const requestRefs = [r0, r1, r2, r3, r4, r5];
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative z-10 flex w-full max-w-xl items-center justify-between gap-4 px-2 py-4 sm:px-6"
+    >
+      {/* Left: Client Requests */}
+      <div className="flex flex-col gap-3">
+        {clientRequests.map(({ key, icon: Icon }, i) => (
+          <FlowNode
+            key={key}
+            ref={requestRefs[i]}
+            label={t(`tools.${key}`)}
+          >
+            <Icon />
+          </FlowNode>
+        ))}
+      </div>
+
+      {/* Center: Rfx Studio Hub */}
+      <div className="flex flex-col items-center gap-2.5">
+        <FlowNode
+          ref={rfxRef}
+          label={t("rfxLabel")}
+          className="size-16 rounded-2xl border-2 border-emerald-500/35 bg-white p-2 shadow-[0_10px_30px_-6px_rgba(16,185,129,0.32)] sm:size-18"
+        >
+          <img
+            src="/images/Rfxstudio.png"
+            alt="Rfx Studio"
+            className="h-full w-full object-contain"
+          />
+        </FlowNode>
+        <span className="font-mono text-[11px] font-medium tracking-wide text-emerald-800">
+          {t("rfxLabel")}
+        </span>
+      </div>
+
+      {/* Right: Delivered App */}
+      <div className="flex flex-col items-center gap-2.5">
+        <FlowNode
+          ref={appRef}
+          label={t("appLabel")}
+          className="size-14 rounded-2xl border-slate-800 bg-slate-950 text-emerald-400 shadow-[0_10px_28px_-6px_rgba(15,23,42,0.35)] hover:border-emerald-500/60 hover:text-emerald-300 sm:size-16 [&_svg]:size-6"
+        >
+          <MonitorCheck />
+        </FlowNode>
+        <span className="font-mono text-[11px] font-medium tracking-wide text-slate-600">
+          {t("appLabel")}
+        </span>
+      </div>
+
+      {/* Beams: Client Requests -> Rfx Studio */}
+      {requestRefs.map((ref, i) => (
+        <AnimatedBeam
+          key={clientRequests[i].key}
+          containerRef={containerRef}
+          fromRef={ref}
+          toRef={rfxRef}
+          curvature={BEAM_CURVES[i]}
+          duration={3.2}
+          delay={i * 0.35}
+          pathColor="#059669"
+          pathOpacity={0.16}
+          gradientStartColor="#10b981"
+          gradientStopColor="#0d9488"
+        />
+      ))}
+
+      {/* Beam: Rfx Studio -> Your App */}
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={rfxRef}
+        toRef={appRef}
+        duration={3.2}
+        delay={0.9}
+        pathColor="#059669"
+        pathOpacity={0.22}
+        pathWidth={2.5}
+        gradientStartColor="#10b981"
+        gradientStopColor="#06b6d4"
+      />
+    </div>
+  );
+}
+
 export default function About() {
   const t = useTranslations("About");
 
   return (
-    <section className="py-12 md:py-24 bg-white overflow-hidden">
-      <div className="mx-auto max-w-[1180px] px-4 md:px-0">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left Side - Image Area */}
-          <div className="relative h-[600px] w-full hidden lg:block rounded-2xl overflow-hidden bg-emerald-50 border border-emerald-100 p-8">
+    <section className="overflow-hidden bg-white py-12 md:py-24">
+      <div className="mx-auto max-w-295 px-4 md:px-0">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* Left Side - Client Requests -> Rfx -> App Beam Animation */}
+          <div className="relative flex min-h-105 w-full items-center justify-center overflow-hidden rounded-2xl border border-emerald-100 bg-emerald-50 p-6 sm:p-8 lg:h-145">
             <div className="absolute inset-0 bg-linear-to-br from-emerald-50 via-white to-emerald-100 opacity-80" />
+            <div className="absolute left-1/2 top-1/2 h-90 w-90 -translate-x-1/2 -translate-y-1/2 animate-pulse rounded-full bg-emerald-400/10 blur-3xl" />
+            <div className="absolute left-1/4 top-1/4 h-32 w-32 rounded-full bg-teal-400/10 blur-2xl" />
 
-            {/* Abstract Decorative Elements representing Ma'a Suh Ecosystem */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-emerald-400/10 rounded-full blur-3xl animate-pulse" />
-            <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-teal-400/10 rounded-full blur-2xl" />
-
-            <div className="relative z-10 flex flex-col justify-center h-full space-y-8">
-              <div className="bg-white/60 backdrop-blur-sm p-6 rounded-xl border border-white/50 shadow-sm w-3/4 self-start transform -rotate-2 transition hover:rotate-0 duration-500">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 bg-emerald-100 rounded-lg text-emerald-600">
-                    <ShieldCheck size={20} />
-                  </div>
-                  <span className="font-semibold text-slate-800">
-                    {t("decorative.security")}
-                  </span>
-                </div>
-                <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-                  <div className="h-full bg-emerald-500 w-full animate-[shimmer_2s_infinite]"></div>
-                </div>
-              </div>
-
-              <div className="bg-white/60 backdrop-blur-sm p-6 rounded-xl border border-white/50 shadow-sm w-3/4 self-end transform rotate-3 transition hover:rotate-0 duration-500">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 bg-teal-100 rounded-lg text-teal-600">
-                    <TrendingUp size={20} />
-                  </div>
-                  <span className="font-semibold text-slate-800">
-                    {t("decorative.growth")}
-                  </span>
-                </div>
-                <div className="flex items-end gap-1 h-8">
-                  <div className="w-1/5 bg-teal-200 h-[40%] rounded-t-sm"></div>
-                  <div className="w-1/5 bg-teal-300 h-[60%] rounded-t-sm"></div>
-                  <div className="w-1/5 bg-teal-400 h-[30%] rounded-t-sm"></div>
-                  <div className="w-1/5 bg-teal-500 h-[80%] rounded-t-sm"></div>
-                  <div className="w-1/5 bg-emerald-500 h-full rounded-t-sm"></div>
-                </div>
-              </div>
-              <div className="bg-white/60 backdrop-blur-sm p-6 rounded-xl border border-white/50 shadow-sm w-4/5 self-center transform -rotate-1 transition hover:rotate-0 duration-500">
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="p-2 bg-blue-100 rounded-lg text-blue-600">
-                    <Bot size={20} />
-                  </div>
-                  <span className="font-semibold text-slate-800">
-                    {t("decorative.ai")}
-                  </span>
-                </div>
-                <p className="text-xs text-slate-500">
-                  {t("decorative.aiDesc")}
-                </p>
-              </div>
-            </div>
+            <ClientToRfxBeam />
           </div>
 
           {/* Right Side - Content */}
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-sm font-medium mb-6">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-700">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
               </span>
               {t("badge")}
             </div>
 
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6 leading-tight">
+            <h2 className="mb-6 text-3xl font-bold leading-tight text-slate-900 md:text-4xl">
               {t("title")} <br />
-              <span className="text-transparent bg-clip-text bg-linear-to-r from-emerald-600 to-teal-500">
+              <span className="bg-linear-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">
                 {t("titleHighlight")}
               </span>
             </h2>
 
-            <p className="text-slate-600 text-lg mb-12">{t("description")}</p>
+            <p className="mb-12 text-lg text-slate-600">{t("description")}</p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
               {featureKeys.map((key) => {
                 const Icon = featureIcons[key];
                 return (
-                  <div key={key} className="flex gap-4 group">
+                  <div key={key} className="group flex gap-4">
                     <div className="shrink-0">
-                      <div
-                        className={`p-3 rounded-xl bg-slate-50 border border-slate-100 group-hover:bg-emerald-50 group-hover:border-emerald-100 transition-colors duration-300`}
-                      >
-                        <Icon className="h-6 w-6 text-slate-600 group-hover:text-emerald-600 transition-colors" />
+                      <div className="rounded-xl border border-slate-100 bg-slate-50 p-3 transition-colors duration-300 group-hover:border-emerald-100 group-hover:bg-emerald-50">
+                        <Icon className="h-6 w-6 text-slate-600 transition-colors group-hover:text-emerald-600" />
                       </div>
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-900 mb-1">
+                      <h3 className="mb-1 font-semibold text-slate-900">
                         {t(`features.${key}.title`)}
                       </h3>
-                      <p className="text-sm text-slate-500 leading-relaxed">
+                      <p className="text-sm leading-relaxed text-slate-500">
                         {t(`features.${key}.description`)}
                       </p>
                     </div>

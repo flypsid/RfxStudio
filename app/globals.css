@@ -313,6 +313,50 @@ h6 {
   animation: scale-in 0.4s var(--ease-out-back) forwards;
 }
 
+/* Infinite Logo Marquee */
+@keyframes hero-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-hero-marquee {
+  display: flex;
+  width: max-content;
+  animation: hero-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.hero-marquee-wrapper:hover .animate-hero-marquee {
+  animation-play-state: paused;
+}
+
+.hero-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-marquee {
+    animation: none;
+  }
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    GLASSMORPHISM UTILITIES
 ═══════════════════════════════════════════════════════════════════════════ */

@@ -5,7 +5,7 @@
   },
   "Navbar": {
     "about": "About",
-    "solutions": "Solutions",
+    "solutions": "Projects",
     "expertise": "Expertise",
     "faq": "FAQ",
     "contact": "Contact"
@@ -15,51 +15,46 @@
     "en": "English"
   },
   "Hero": {
+    "badge": "Web, AI & Blockchain Studio",
     "title": "Building Enterprise grade",
     "titleHighlight": " AI, Web & Blockchain Systems.",
     "description": "We build the digital backbone that powers modern businesses:",
     "descriptionHighlight": "scalable platforms",
     "descriptionEnd": ", intelligent systems and secure transactions.",
     "cta": "Discover our expertise",
-    "stats": {
-      "experience": "Years of Experience",
-      "clients": "Satisfied Clients",
-      "projects": "Completed Projects"
+    "secondaryCta": "Explore our projects",
+    "panel": {
+      "projectsValue": "1.2k",
+      "projectsLabel": "Projects Delivered",
+      "satisfactionLabel": "Client Satisfaction",
+      "satisfactionValue": "98%",
+      "experienceValue": "10+",
+      "experienceLabel": "Years of Experience",
+      "supportValue": "24/7",
+      "supportLabel": "Support",
+      "clientsValue": "500+",
+      "clientsLabel": "Satisfied Clients",
+      "statusActive": "Active",
+      "statusPremium": "Enterprise"
     },
-    "building": "Building:",
-    "cards": {
-      "fintech": {
-        "label": "Fintech & Payment",
-        "title": "FusePay: Crypto",
-        "subtitle": "payments made simple"
-      },
-      "ai": {
-        "label": "AI Innovation",
-        "title": "Viralis: Amplify",
-        "subtitle": "your content strategy"
-      },
-      "saas": {
-        "label": "Management & SaaS",
-        "efficiency": "Efficiency",
-        "products": "Fiscally, ResumeIQ, RelayOn"
-      },
-      "retail": {
-        "label": "Travel & Planning",
-        "title": "Tripmind: Plan",
-        "subtitle": "your dream journeys"
-      }
-    }
+    "trustedBy": "Trusted by & Ecosystem"
   },
   "About": {
     "badge": "Why Rfx Studio?",
     "title": "Infrastructure built for",
     "titleHighlight": "scale and reliability",
     "description": "We engineer robust digital systems that power businesses worldwide, from AI platforms to blockchain solutions.",
-    "decorative": {
-      "security": "Enterprise Security",
-      "growth": "Infinite Scale",
-      "ai": "AI-Native",
-      "aiDesc": "Intelligent systems embedded at every layer."
+    "beam": {
+      "rfxLabel": "rfx studio",
+      "appLabel": "your app",
+      "tools": {
+        "brief": "Client Brief & Idea",
+        "specs": "Specifications",
+        "web": "Web & SaaS Platform",
+        "mobile": "Mobile App",
+        "ai": "AI & Automation",
+        "infra": "Cloud, API & Blockchain"
+      }
     },
     "features": {
       "innovation": {
@@ -89,35 +84,35 @@
     }
   },
   "Solutions": {
-    "badge": "Our Ecosystem",
-    "title": "Products that power",
-    "titleHighlight": "modern digital businesses",
-    "description": "From content intelligence to crypto payments, our platforms are built for scale and performance.",
-    "discover": "Explore",
+    "badge": "Projects & Partners",
+    "title": "Solutions that power",
+    "titleHighlight": "our partners and ventures",
+    "description": "Custom websites built for our partners alongside proprietary platforms engineered by Rfx Studio for scale and impact.",
+    "discover": "Visit website",
     "items": {
-      "viralis": {
-        "title": "Viralis",
-        "description": "AI-driven media intelligence platform that helps creators, brands, and marketers amplify their content strategy."
+      "olvane": {
+        "title": "Olvane Travels",
+        "description": "Travel optimization platform to fly more and pay less in Business and First Class: smart travel tools, fare alerts, miles guides, and concierge support."
       },
       "resumeiq": {
         "title": "ResumeIQ",
         "description": "AI-powered resume analysis ensuring your professional profile stands out with intelligent insights and optimization."
       },
-      "relayon": {
-        "title": "RelayOn",
-        "description": "Next-generation AI customer support platform designed to revolutionize how businesses connect with their users."
+      "visiboost": {
+        "title": "Visiboost",
+        "description": "Innovative transparent storefront LED film and suspended flying display solutions for retail, luxury hospitality, and exclusive events."
       },
-      "fusepay": {
-        "title": "FusePay",
-        "description": "Crypto payment processor offering secure, fast, and borderless transactions for global businesses."
+      "hbc": {
+        "title": "HBC Group",
+        "description": "Multidisciplinary group developing integrated, sustainable projects across construction, engineering, energy, and international logistics."
       },
-      "fiscally": {
-        "title": "Fiscally",
-        "description": "AI-powered finance management platform for creating invoices, quotes, and managing budgets effortlessly."
+      "addese": {
+        "title": "ONG ADDESE",
+        "description": "Humanitarian and sustainable development NGO dedicated to food security, clean water access, education, and environmental protection."
       },
-      "tripmind": {
-        "title": "Tripmind",
-        "description": "Your personal AI travel planner mobile app, crafting perfectly tailored itineraries for your dream journeys."
+      "viralis": {
+        "title": "Viralis",
+        "description": "AI-driven media intelligence platform that helps creators, brands, and marketers amplify their content strategy."
       }
     }
   },
@@ -162,7 +157,7 @@
       },
       "security": {
         "category": "Blockchain",
-        "title": "Web3 & Crypto",
+        "title": "Web 3.0",
         "description": "Building secure blockchain solutions, smart contracts, and crypto payment infrastructure.",
         "features": [
           "Smart Contracts",

@@ -5,7 +5,7 @@
   },
   "Navbar": {
     "about": "A propos",
-    "solutions": "Nos solutions",
+    "solutions": "Réalisations",
     "expertise": "Expertise",
     "faq": "FAQ",
     "contact": "Contact"
@@ -15,51 +15,46 @@
     "en": "English"
   },
   "Hero": {
+    "badge": "Agence Web, IA & Blockchain",
     "title": "Conception de systèmes",
     "titleHighlight": "IA, Web & Blockchain de niveau entreprise.",
     "description": "Nous construisons le socle numérique des entreprises modernes :",
     "descriptionHighlight": "plateformes scalables",
     "descriptionEnd": ", systèmes intelligents et transactions sécurisées.",
     "cta": "Découvrir notre expertise",
-    "stats": {
-      "experience": "Années d'Expérience",
-      "clients": "Clients Satisfaits",
-      "projects": "Projets Réalisés"
+    "secondaryCta": "Voir nos réalisations",
+    "panel": {
+      "projectsValue": "1.2k",
+      "projectsLabel": "Projets Réalisés",
+      "satisfactionLabel": "Satisfaction Client",
+      "satisfactionValue": "98%",
+      "experienceValue": "10+",
+      "experienceLabel": "Années d'expérience",
+      "supportValue": "24/7",
+      "supportLabel": "Support",
+      "clientsValue": "500+",
+      "clientsLabel": "Clients Satisfaits",
+      "statusActive": "Disponible",
+      "statusPremium": "Enterprise"
     },
-    "building": "Building:",
-    "cards": {
-      "fintech": {
-        "label": "Fintech & Paiement",
-        "title": "FusePay : Paiements",
-        "subtitle": "crypto simplifiés"
-      },
-      "ai": {
-        "label": "Innovation IA",
-        "title": "Viralis : Amplifiez",
-        "subtitle": "votre stratégie de contenu"
-      },
-      "saas": {
-        "label": "Gestion & SaaS",
-        "efficiency": "Efficacité",
-        "products": "Fiscally, ResumeIQ, RelayOn"
-      },
-      "retail": {
-        "label": "Voyage & Planification",
-        "title": "Tripmind : Planifiez",
-        "subtitle": "vos voyages de rêve"
-      }
-    }
+    "trustedBy": "Écosystème & Partenaires"
   },
   "About": {
     "badge": "Pourquoi Rfx Studio ?",
     "title": "Infrastructure conçue pour",
     "titleHighlight": "la scalabilité et la fiabilité",
     "description": "Nous concevons des systèmes numériques robustes qui alimentent les entreprises du monde entier, des plateformes IA aux solutions blockchain.",
-    "decorative": {
-      "security": "Sécurité Entreprise",
-      "growth": "Scalabilité Infinie",
-      "ai": "IA Native",
-      "aiDesc": "Systèmes intelligents intégrés à chaque niveau."
+    "beam": {
+      "rfxLabel": "rfx studio",
+      "appLabel": "votre app",
+      "tools": {
+        "brief": "Idée & Brief client",
+        "specs": "Cahier des charges",
+        "web": "Plateforme Web & SaaS",
+        "mobile": "Application Mobile",
+        "ai": "Intelligence Artificielle",
+        "infra": "Cloud, API & Blockchain"
+      }
     },
     "features": {
       "innovation": {
@@ -89,35 +84,35 @@
     }
   },
   "Solutions": {
-    "badge": "Notre Écosystème",
-    "title": "Des produits qui alimentent",
-    "titleHighlight": "les entreprises numériques modernes",
-    "description": "De l'intelligence de contenu aux paiements crypto, nos plateformes sont conçues pour la performance et la scalabilité.",
-    "discover": "Explorer",
+    "badge": "Projets & Partenaires",
+    "title": "Des réalisations qui propulsent",
+    "titleHighlight": "nos partenaires et nos projets",
+    "description": "Plateformes web conçues pour nos partenaires et solutions propriétaires développées par Rfx Studio pour la performance et l'impact.",
+    "discover": "Visiter le site",
     "items": {
-      "viralis": {
-        "title": "Viralis",
-        "description": "Plateforme d'intelligence média pilotée par l'IA qui aide les créateurs, marques et marketeurs à amplifier leur stratégie de contenu."
+      "olvane": {
+        "title": "Olvane Travels",
+        "description": "Plateforme d'optimisation de voyages pour voler plus et payer moins en classe Affaires et Première : outils voyage, alertes de tarifs, guides miles et accompagnement conciergerie."
       },
       "resumeiq": {
         "title": "ResumeIQ",
         "description": "Analyse de CV pilotée par l'IA pour que votre profil professionnel se démarque avec des insights intelligents."
       },
-      "relayon": {
-        "title": "RelayOn",
-        "description": "Plateforme de support client IA nouvelle génération conçue pour révolutionner la relation client."
+      "visiboost": {
+        "title": "Visiboost",
+        "description": "Solutions d'affichage LED transparent sur vitrine et scénographies volantes pour le retail, l'hôtellerie de luxe et l'événementiel."
       },
-      "fusepay": {
-        "title": "FusePay",
-        "description": "Processeur de paiement crypto offrant des transactions sécurisées, rapides et sans frontières."
+      "hbc": {
+        "title": "HBC Group",
+        "description": "Groupe multisectoriel développant des projets intégrés et durables dans la construction, l'ingénierie, l'énergie et la logistique."
       },
-      "fiscally": {
-        "title": "Fiscally",
-        "description": "Plateforme de gestion financière IA pour créer des factures, devis et gérer vos budgets facilement."
+      "addese": {
+        "title": "ONG ADDESE",
+        "description": "Organisation humanitaire et de développement durable œuvrant pour la sécurité alimentaire, l'accès à l'eau potable, l'éducation et l'écologie."
       },
-      "tripmind": {
-        "title": "Tripmind",
-        "description": "Votre planificateur de voyage IA personnel, créant des itinéraires parfaitement adaptés à vos rêves."
+      "viralis": {
+        "title": "Viralis",
+        "description": "Plateforme d'intelligence média pilotée par l'IA qui aide les créateurs, marques et marketeurs à amplifier leur stratégie de contenu."
       }
     }
   },
@@ -162,7 +157,7 @@
       },
       "security": {
         "category": "Blockchain",
-        "title": "Web3 & Crypto",
+        "title": "Web 3.0",
         "description": "Construction de solutions blockchain sécurisées, smart contracts et infrastructure de paiement crypto.",
         "features": [
           "Smart Contracts",

@@ -1,52 +1,129 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { CreditCard, Bot, Plane, Zap, ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Cpu,
+  Layers,
+  ShieldCheck,
+  Terminal,
+} from "lucide-react";
 import { useTranslations } from "@/src/lib/i18n";
 
-interface StatProps {
-  label: string;
-  value: string | number;
+interface PartnerLogo {
+  id: string;
+  name: string;
+  src: string;
+  imgClassName: string;
 }
 
-const Stat = ({ label, value }: StatProps) => (
-  <div className="space-y-1">
-    <div className="text-3xl font-semibold tracking-tight text-slate-900">{value}</div>
-    <div className="text-sm text-slate-500">{label}</div>
-  </div>
-);
+interface KpiItem {
+  value: string;
+  label: string;
+}
 
-function MiniBars() {
+const PARTNER_LOGOS: ReadonlyArray<PartnerLogo> = [
+  {
+    id: "busad",
+    name: "Busad",
+    src: "/images/busad.png",
+    imgClassName: "h-8 w-auto object-contain",
+  },
+  {
+    id: "fiscally",
+    name: "Fiscally",
+    src: "/images/flogo-nobg.png",
+    imgClassName: "h-8 w-auto object-contain",
+  },
+  {
+    id: "hbc",
+    name: "HBC Group",
+    src: "/images/hbc.png",
+    imgClassName: "h-9 w-9 rounded-full object-contain",
+  },
+  {
+    id: "olvane",
+    name: "Olvane",
+    src: "/images/olvane.png",
+    imgClassName: "h-8 w-auto object-contain",
+  },
+  {
+    id: "ong",
+    name: "ONG Addese",
+    src: "/images/ong.png",
+    imgClassName: "h-9 w-auto object-contain",
+  },
+  {
+    id: "resumeiq",
+    name: "ResumeIQ",
+    src: "/images/ResumeiQ.jpg",
+    imgClassName: "h-7 w-auto max-w-[116px] rounded-xs object-contain",
+  },
+  {
+    id: "viralis",
+    name: "Viralis",
+    src: "/images/Viralis-nobg.png",
+    imgClassName: "h-8 w-auto object-contain",
+  },
+  {
+    id: "visiboost",
+    name: "Visiboost",
+    src: "/images/visiboost.png",
+    imgClassName: "h-9 w-9 rounded-full object-contain",
+  },
+];
+
+function KpiMetric({ value, label }: KpiItem) {
   return (
-    <div className="mt-6 flex h-36 items-end gap-4 rounded-xl bg-linear-to-b from-emerald-50 to-white p-4">
-      {[18, 48, 72, 96].map((h, i) => (
-        <motion.div
-          key={i}
-          initial={{ height: 0, opacity: 0.6 }}
-          animate={{ height: h }}
-          transition={{ delay: 0.5 + i * 0.15, type: "spring" }}
-          className="w-10 rounded-xl bg-linear-to-t from-emerald-200 to-emerald-400 shadow-inner"
-        />
-      ))}
+    <div className="flex flex-col items-center justify-center px-3 py-1 text-center">
+      <div className="text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]">
+        {value}
+      </div>
+      <div className="mt-1 text-[11px] font-medium uppercase tracking-wider text-slate-400">
+        {label}
+      </div>
     </div>
   );
 }
 
-function Planet() {
+function LogoMarquee({ title }: { title: string }) {
+  const repeatedLogos = [...PARTNER_LOGOS, ...PARTNER_LOGOS];
+
   return (
-    <motion.div initial={{ rotate: -8 }} animate={{ rotate: 0 }} transition={{ duration: 2, type: "spring" }} style={{ width: 220, height: 220 }}>
-      <svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#34d399" />
-            <stop offset="100%" stopColor="#06b6d4" />
-          </linearGradient>
-        </defs>
-        <circle cx="110" cy="110" r="56" fill="url(#grad)" opacity="0.95" />
-        <circle cx="94" cy="98" r="10" fill="white" opacity="0.45" />
-        <circle cx="132" cy="126" r="8" fill="white" opacity="0.35" />
-        <motion.ellipse cx="110" cy="110" rx="100" ry="34" stroke="white" strokeOpacity="0.6" fill="none" animate={{ strokeDashoffset: [200, 0] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} strokeDasharray="200 200" />
-        <motion.circle cx="210" cy="110" r="4" fill="white" animate={{ opacity: [0.2, 1, 0.2] }} transition={{ duration: 2.2, repeat: Infinity }} />
-      </svg>
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: 0.2 }}
+      className="relative overflow-hidden rounded-3xl border border-slate-800/80 bg-slate-950 p-5 text-white shadow-xl shadow-slate-900/10 sm:p-6"
+    >
+      <div className="mb-4 flex items-center justify-between">
+        <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          {title}
+        </span>
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80" />
+      </div>
+
+      <div className="hero-marquee-wrapper hero-marquee-mask overflow-hidden py-1">
+        <div className="animate-hero-marquee flex items-center gap-3.5">
+          {repeatedLogos.map((logo, index) => {
+            const isDuplicate = index >= PARTNER_LOGOS.length;
+            return (
+              <div
+                key={`${logo.id}-${index}`}
+                aria-hidden={isDuplicate}
+                title={logo.name}
+                className="flex h-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/95 px-4 shadow-xs transition-transform duration-300 hover:scale-105"
+              >
+                <img
+                  src={logo.src}
+                  alt={isDuplicate ? "" : logo.name}
+                  loading="eager"
+                  className={logo.imgClassName}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </motion.div>
   );
 }
@@ -55,115 +132,145 @@ export default function MaasuhHero() {
   const t = useTranslations("Hero");
 
   return (
-    <div className="w-full bg-[#F3F5F7]">
-      <div className="mx-auto grid w-full max-w-[1180px] grid-cols-1 gap-6 px-4 py-8 md:py-14 md:grid-cols-2 xl:px-0">
-        <div className="flex flex-col justify-center space-y-8 pr-2">
-          <div>
-            <h1 className="text-4xl md:text-5xl font-semibold leading-[1.05] tracking-tight text-slate-900">
-              {t("title")}
-              <br />
-              {t("titleHighlight")}
+    <div className="w-full overflow-hidden bg-[#F3F5F7]">
+      <div className="mx-auto grid w-full max-w-295 grid-cols-1 items-center gap-10 px-4 py-10 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20 xl:px-0">
+        {/* Left Column: Positioning & Actions */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col justify-center space-y-7 lg:col-span-6"
+        >
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200/80 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-800 shadow-xs">
+            <Terminal className="h-3.5 w-3.5 text-emerald-600" />
+            <span>{t("badge")}</span>
+          </div>
+
+          <div className="space-y-5">
+            <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem]">
+              {t("title")}{" "}
+              <span className="bg-linear-to-r from-emerald-700 via-emerald-600 to-teal-500 bg-clip-text text-transparent">
+                {t("titleHighlight")}
+              </span>
             </h1>
-            <p className="mt-4 max-w-md text-slate-600">
-              {t("description")} <span className="font-medium text-slate-900">{t("descriptionHighlight")}</span>
+
+            <p className="max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">
+              {t("description")}{" "}
+              <span className="font-semibold text-slate-900">
+                {t("descriptionHighlight")}
+              </span>
               {t("descriptionEnd")}
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
-            <a href="#expertise" className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 hover:text-emerald-800 transition-colors cursor-pointer">
-              {t("cta")}
+          <div className="flex flex-wrap items-center gap-4 pt-1">
+            <a
+              href="#expertise"
+              className="inline-flex items-center gap-2.5 rounded-full bg-emerald-900 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"
+            >
+              <span>{t("cta")}</span>
               <ArrowRight className="h-4 w-4" />
             </a>
-          </div>
 
-          <div className="grid grid-cols-3 gap-8 pt-2 md:max-w-xl">
-            <Stat label={t("stats.experience")} value="10+" />
-            <Stat label={t("stats.clients")} value="500+" />
-            <Stat label={t("stats.projects")} value="1.2k" />
+            <a
+              href="#solutions"
+              className="inline-flex items-center gap-2.5 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-600/50 hover:text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"
+            >
+              <Layers className="h-4 w-4 text-emerald-700" />
+              <span>{t("secondaryCta")}</span>
+            </a>
           </div>
+        </motion.div>
 
-          <div className="mt-6 flex items-center gap-8">
-            <span className="text-xs text-slate-500 uppercase tracking-widest">{t("building")}</span>
-            <div className="flex items-center gap-6">
-              <img src="/images/Viralis-nobg.png" alt="Viralis" width={100} height={32} className="h-8 w-auto object-contain" />
-              <img src="/images/flogo-nobg.png" alt="Fiscally" width={100} height={32} className="h-8 w-auto object-contain" />
-              <img src="/images/ResumeiQ.jpg" alt="ResumeIQ Icon" width={32} height={32} className="h-8 w-auto object-contain" />
-            </div>
-          </div>
-        </div>
+        {/* Right Column: Agency Bento Metrics + Infinite Partner Marquee */}
+        <div className="flex flex-col gap-4 lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="relative overflow-hidden rounded-3xl border border-slate-800/80 bg-linear-to-br from-slate-950 via-slate-900 to-emerald-950/90 p-6 text-white shadow-2xl shadow-slate-900/15 sm:p-8"
+          >
+            {/* Ambient radial highlight */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl"
+            />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="relative col-span-1 overflow-hidden rounded-xl bg-linear-to-b from-emerald-900 to-emerald-800 p-6 text-emerald-50 shadow-lg">
-            <div className="absolute inset-0">
-              <svg className="absolute inset-0 h-full w-full opacity-30" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <radialGradient id="rg" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#34d399" stopOpacity="0.35" />
-                    <stop offset="100%" stopColor="transparent" />
-                  </radialGradient>
-                </defs>
-                <rect width="400" height="400" fill="url(#rg)" />
-                {[...Array(12)].map((_, i) => (
-                  <circle key={i} cx="200" cy="200" r={20 + i * 14} fill="none" stroke="currentColor" strokeOpacity="0.12" />
-                ))}
-              </svg>
-            </div>
-            <div className="relative flex h-full flex-col justify-between">
-              <div className="flex items-center gap-3">
-                <div className="rounded-full bg-emerald-700/60 p-2 ring-1 ring-white/10">
-                  <CreditCard className="h-5 w-5" />
+            {/* Header KPI */}
+            <div className="relative flex items-center gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-emerald-400 shadow-inner">
+                <Cpu className="h-7 w-7" />
+              </div>
+              <div>
+                <div className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                  {t("panel.projectsValue")}
                 </div>
-                <span className="text-xs uppercase tracking-wider text-emerald-200">{t("cards.fintech.label")}</span>
-              </div>
-              <div className="mt-6 text-xl leading-snug text-emerald-50/95">
-                {t("cards.fintech.title")}
-                <br />
-                {t("cards.fintech.subtitle")}
-              </div>
-              <motion.div className="absolute right-6 top-6 h-12 w-12 rounded-full bg-emerald-600/40" animate={{ boxShadow: ["0 0 0 0 rgba(16,185,129,0.35)", "0 0 0 16px rgba(16,185,129,0)"] }} transition={{ duration: 2.5, repeat: Infinity }} />
-            </div>
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="relative col-span-1 overflow-hidden rounded-xl bg-linear-to-b from-emerald-400 to-emerald-600 p-6 text-white shadow-lg">
-            <div className="pointer-events-none absolute -right-8 -top-10 opacity-70">
-              <Planet />
-            </div>
-            <div className="relative mt-24 flex items-center gap-2 text-sm text-white/90">
-              <Bot className="h-4 w-4" /> {t("cards.ai.label")}
-            </div>
-            <div className="text-xl font-medium leading-snug">
-              {t("cards.ai.title")}
-              <br /> {t("cards.ai.subtitle")}
-            </div>
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="col-span-1 rounded-xl bg-white p-6 text-slate-800 shadow-lg ring-1 ring-slate-200">
-            <div className="text-sm text-slate-500">{t("cards.saas.label")}</div>
-            <div className="mt-2 text-3xl font-semibold tracking-tight">
-              +150% <span className="text-sm font-medium text-slate-400 align-middle">{t("cards.saas.efficiency")}</span>
-            </div>
-            <div className="mt-1 text-xs text-emerald-600">↑ {t("cards.saas.products")}</div>
-            <MiniBars />
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="relative col-span-1 overflow-hidden rounded-xl bg-linear-to-b from-teal-600 to-emerald-800 p-6 text-white shadow-lg">
-            <div className="absolute top-0 right-0 p-6 opacity-20">
-              <Zap className="h-24 w-24" />
-            </div>
-            <div className="relative flex h-full flex-col justify-between">
-              <div className="flex items-center gap-3">
-                <div className="rounded-full bg-teal-500/40 p-2 ring-1 ring-white/20">
-                  <Plane className="h-5 w-5" />
+                <div className="text-sm text-slate-400">
+                  {t("panel.projectsLabel")}
                 </div>
-                <span className="text-xs uppercase tracking-wider text-teal-100">{t("cards.retail.label")}</span>
               </div>
-              <div className="mt-20 text-xl leading-snug">
-                {t("cards.retail.title")}
-                <br /> {t("cards.retail.subtitle")}
+            </div>
+
+            {/* Satisfaction Progress Bar */}
+            <div className="relative mt-7 space-y-2.5">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-slate-300">
+                  {t("panel.satisfactionLabel")}
+                </span>
+                <span className="font-semibold text-emerald-300">
+                  {t("panel.satisfactionValue")}
+                </span>
+              </div>
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/10">
+                <motion.div
+                  initial={{ width: "0%" }}
+                  animate={{ width: "98%" }}
+                  transition={{ duration: 1, delay: 0.25, ease: "easeOut" }}
+                  className="h-full rounded-full bg-linear-to-r from-emerald-400 via-teal-300 to-white"
+                />
+              </div>
+            </div>
+
+            <div className="relative my-6 h-px w-full bg-white/10" />
+
+            {/* Sub-KPI Grid */}
+            <div className="relative grid grid-cols-2 divide-x divide-white/10">
+              <KpiMetric
+                value={t("panel.experienceValue")}
+                label={t("panel.experienceLabel")}
+              />
+              <KpiMetric
+                value={t("panel.supportValue")}
+                label={t("panel.supportLabel")}
+              />
+            </div>
+
+            <div className="relative mt-5 flex justify-center border-t border-white/10 pt-5">
+              <KpiMetric
+                value={t("panel.clientsValue")}
+                label={t("panel.clientsLabel")}
+              />
+            </div>
+
+            {/* Status Badges */}
+            <div className="relative mt-7 flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-200">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                </span>
+                <span>{t("panel.statusActive")}</span>
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-200">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                <span>{t("panel.statusPremium")}</span>
               </div>
             </div>
           </motion.div>
+
+          {/* Scrolling Partner Logos */}
+          <LogoMarquee title={t("trustedBy")} />
         </div>
       </div>
     </div>
