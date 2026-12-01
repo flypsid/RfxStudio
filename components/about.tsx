@@ -137,9 +137,6 @@ function ClientToRfxBeam() {
             className="h-full w-full object-contain"
           />
         </FlowNode>
-        <span className="font-mono text-[11px] font-medium tracking-wide text-emerald-800">
-          {t("rfxLabel")}
-        </span>
       </div>
 
       {/* Right: Delivered App */}
