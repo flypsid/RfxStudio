@@ -55,10 +55,6 @@ export default function PrivacyPage() {
                 <span className="text-emerald-500 mt-1">•</span>
                 {t("collection.items.newsletter")}
               </li>
-              <li className="flex items-start gap-2">
-                <span className="text-emerald-500 mt-1">•</span>
-                {t("collection.items.navigation")}
-              </li>
             </ul>
           </section>
 
@@ -108,10 +104,6 @@ export default function PrivacyPage() {
               <li className="flex items-start gap-2">
                 <span className="text-amber-500 mt-1">•</span>
                 {t("cookies.types.essential")}
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-amber-500 mt-1">•</span>
-                {t("cookies.types.analytics")}
               </li>
             </ul>
           </section>

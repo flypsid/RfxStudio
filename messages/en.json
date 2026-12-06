@@ -301,8 +301,7 @@
       "content": "We collect the following data:",
       "items": {
         "contact": "Contact information (name, email, phone) via our contact form",
-        "newsletter": "Email address for newsletter subscription",
-        "navigation": "Navigation data (cookies, IP address) to improve user experience"
+        "newsletter": "Email address for newsletter subscription"
       }
     },
     "usage": {
@@ -317,10 +316,9 @@
     },
     "cookies": {
       "title": "Cookies",
-      "content": "We use cookies to improve your browsing experience. You can manage your preferences via the cookie banner or your browser settings.",
+      "content": "This site does not use any tracking, advertising or analytics cookies. Only technical cookies strictly necessary for the operation and security of the site may be set by our hosting provider. You can delete them at any time via your browser settings.",
       "types": {
-        "essential": "Essential cookies: necessary for site operation",
-        "analytics": "Analytics cookies: help us understand how you use the site"
+        "essential": "Technical cookies: strictly necessary for the operation and security of the site, they do not require your consent"
       }
     },
     "rights": {
@@ -376,11 +374,5 @@
       "title": "Applicable Law",
       "content": "These terms are governed by United States law. Any dispute shall be subject to the exclusive jurisdiction of the competent courts."
     }
-  },
-  "CookieBanner": {
-    "message": "We use cookies to improve your experience on our site.",
-    "learnMore": "Learn more",
-    "accept": "Accept",
-    "refuse": "Refuse"
   }
 }

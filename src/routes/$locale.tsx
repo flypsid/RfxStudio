@@ -2,7 +2,6 @@ import { createFileRoute, Outlet, notFound } from "@tanstack/react-router";
 import { I18nProvider, getMessages, isValidLocale, type Locale } from "@/src/lib/i18n";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import CookieBanner from "@/components/CookieBanner";
 import { useEffect } from "react";
 
 export const Route = createFileRoute("/$locale")({
@@ -49,7 +48,6 @@ function LocaleLayout() {
       <Navbar />
       <Outlet />
       <Footer />
-      <CookieBanner />
     </I18nProvider>
   );
 }

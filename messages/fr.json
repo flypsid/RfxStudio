@@ -301,8 +301,7 @@
       "content": "Nous collectons les données suivantes :",
       "items": {
         "contact": "Informations de contact (nom, email, téléphone) via notre formulaire de contact",
-        "newsletter": "Adresse email pour l'inscription à notre newsletter",
-        "navigation": "Données de navigation (cookies, adresse IP) pour améliorer l'expérience utilisateur"
+        "newsletter": "Adresse email pour l'inscription à notre newsletter"
       }
     },
     "usage": {
@@ -317,10 +316,9 @@
     },
     "cookies": {
       "title": "Cookies",
-      "content": "Nous utilisons des cookies pour améliorer votre expérience de navigation. Vous pouvez gérer vos préférences via la bannière de cookies ou les paramètres de votre navigateur.",
+      "content": "Ce site n'utilise aucun cookie de suivi, publicitaire ou de mesure d'audience. Seuls des cookies techniques strictement nécessaires au fonctionnement et à la sécurité du site peuvent être déposés par notre hébergeur. Vous pouvez les supprimer à tout moment via les paramètres de votre navigateur.",
       "types": {
-        "essential": "Cookies essentiels : nécessaires au fonctionnement du site",
-        "analytics": "Cookies analytiques : nous aident à comprendre comment vous utilisez le site"
+        "essential": "Cookies techniques : strictement nécessaires au fonctionnement et à la sécurité du site, ils ne nécessitent pas votre consentement"
       }
     },
     "rights": {
@@ -376,11 +374,5 @@
       "title": "Droit applicable",
       "content": "Les présentes conditions sont régies par le droit américain. Tout litige sera soumis à la compétence exclusive des tribunaux compétents."
     }
-  },
-  "CookieBanner": {
-    "message": "Nous utilisons des cookies pour améliorer votre expérience sur notre site.",
-    "learnMore": "En savoir plus",
-    "accept": "Accepter",
-    "refuse": "Refuser"
   }
 }
