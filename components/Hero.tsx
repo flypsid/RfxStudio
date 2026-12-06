@@ -1,12 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Cpu,
-  Layers,
-  ShieldCheck,
-  Terminal,
-} from "lucide-react";
+import { ArrowRight, Cpu, Layers, ShieldCheck, Terminal } from "lucide-react";
 import { useTranslations } from "@/src/lib/i18n";
 
 interface PartnerLogo {
@@ -133,13 +127,13 @@ export default function MaasuhHero() {
 
   return (
     <div className="w-full overflow-hidden bg-[#F3F5F7]">
-      <div className="mx-auto grid w-full max-w-295 grid-cols-1 items-center gap-10 px-4 py-10 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20 xl:px-0">
+      <div className="mx-auto grid w-full max-w-295 grid-cols-1 items-start gap-10 px-4 py-10 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20 xl:px-0">
         {/* Left Column: Positioning & Actions */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="flex flex-col justify-center space-y-7 lg:col-span-6"
+          className="flex flex-col space-y-7 lg:col-span-6"
         >
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200/80 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-800 shadow-xs">
             <Terminal className="h-3.5 w-3.5 text-emerald-600" />
